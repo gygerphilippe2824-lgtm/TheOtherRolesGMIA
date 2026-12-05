@@ -29,6 +29,10 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 6.x
+      - name: Convert Strings to JSON
+        run: |
+          pip install openpyxl
+          python stringsToJson.py
 
       - name: Build ${{ matrix.config }}
         run: dotnet build TheOtherRoles/TheOtherRoles.csproj --configuration ${{ matrix.config }}
